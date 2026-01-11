@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>300カウンター</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            gap: 20px;
+            background: #f0f0f0;
+            margin: 0;
+        }
+
+        #counter {
+            font-size: 5rem;
+            font-weight: bold;
+        }
+
+        .btn-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .btn {
+            font-size: 2rem;
+            padding: 15px 30px;
+            border-radius: 10px;
+            border: none;
+            background: #fff;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body>
+
+<div id="counter">300</div>
+
+<div class="btn-wrapper">
+    <button class="btn" id="upBtn">＋1</button>
+    <button class="btn" id="downBtn">−1</button>
+</div>
+
+<script>
+    let count = 300;
+    const counterElement = document.getElementById("counter");
+
+    document.getElementById("upBtn").addEventListener("click", () => {
+        count++;
+        counterElement.textContent = count;
+    });
+
+    document.getElementById("downBtn").addEventListener("click", () => {
+        count--;
+        counterElement.textContent = count;
+    });
+
+    // PC の矢印キーでも操作可能
+    document.addEventListener("keydown", (event) => {
+        if (event.key === "ArrowUp") count++;
+        if (event.key === "ArrowDown") count--;
+        counterElement.textContent = count;
+    });
+</script>
+
+</body>
+</html>
